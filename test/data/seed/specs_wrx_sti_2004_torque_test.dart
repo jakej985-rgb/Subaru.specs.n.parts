@@ -63,7 +63,7 @@ void main() {
         orElse: () => <String, dynamic>{},
       );
 
-      expect(spec['notes'], contains('FSM error'), reason: 'Notes should warn about FSM error');
+      expect(spec['notes'], contains('FSM lists incorrect'), reason: 'Notes should warn about FSM error');
     });
   });
 }
