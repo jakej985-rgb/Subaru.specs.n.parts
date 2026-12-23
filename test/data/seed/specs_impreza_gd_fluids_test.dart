@@ -67,9 +67,14 @@ void main() {
             s['market'] == 'USDM',
         orElse: () => <String, dynamic>{},
       );
-      final notes = spec['notes']?.toString().toLowerCase() ?? '';
-      if (notes.contains('intercooler') || notes.contains('spray')) {
-        expect(notes, contains('3.8'));
+      final qty =
+          spec['intercooler_spray_fluid_qty']?.toString().toLowerCase() ?? '';
+      final unit =
+          spec['intercooler_spray_fluid_unit']?.toString().toLowerCase() ?? '';
+      if (qty.isNotEmpty && qty != 'n/a') {
+        expect(qty, contains('4.0'));
+        expect(qty, contains('3.8'));
+        expect(unit, contains('pure water'));
       } else {
         markTestSkipped('Intercooler spray spec not found in wide JSON');
       }
