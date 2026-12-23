@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:specsnparts/data/db/app_db.dart';
 import 'package:specsnparts/features/part_lookup/part_lookup_page.dart';
 

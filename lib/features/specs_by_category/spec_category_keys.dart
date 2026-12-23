@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum SpecCategoryKey {
   fluids('fluids', 'Lubrication & Fluids', Icons.water_drop, [
