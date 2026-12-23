@@ -16,7 +16,7 @@ jobs:
         with:
           ref: 'specharvester/2004-sti-fluids-11426333383236613773'
 
-      - name: Patch fluids CSV, sync JSON, update test
+      - name: Patch fluids CSV and sync JSON
         run: |
           python3 - <<'PY'
           import csv
@@ -40,30 +40,10 @@ jobs:
               w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
               w.writeheader()
               w.writerows(rows)
-          t = 'test/data/seed/specs_impreza_gd_fluids_test.dart'
-          s = open(t, encoding='utf-8').read()
-          old = """      final notes = spec['notes']?.toString().toLowerCase() ?? '';
-      if (notes.contains('intercooler') || notes.contains('spray')) {
-        expect(notes, contains('3.8'));
-      } else {
-        markTestSkipped('Intercooler spray spec not found in wide JSON');
-      }"""
-          new = """      final qty = spec['intercooler_spray_fluid_qty']?.toString().toLowerCase() ?? '';
-      final unit = spec['intercooler_spray_fluid_unit']?.toString().toLowerCase() ?? '';
-      if (qty.isNotEmpty && qty != 'n/a') {
-        expect(qty, contains('4.0'));
-        expect(qty, contains('3.8'));
-        expect(unit, contains('pure water'));
-      } else {
-        markTestSkipped('Intercooler spray spec not found in wide JSON');
-      }"""
-          if old not in s:
-              raise SystemExit('test snippet not found')
-          open(t, 'w', encoding='utf-8').write(s.replace(old, new))
           PY
           python3 tool/seed/sync_fitment_csv_to_specs_json.py --only fluids
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/seed/specs/fitment/fluids.csv assets/seed/specs/fluids.json test/data/seed/specs_impreza_gd_fluids_test.dart
-          git commit -m 'fix(fluids): structure 2004 STI intercooler spray specs in CSV/JSON and test'
+          git add assets/seed/specs/fitment/fluids.csv assets/seed/specs/fluids.json
+          git commit -m 'fix(fluids): structure 2004 STI intercooler spray specs in CSV/JSON'
           git push
