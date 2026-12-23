@@ -6,7 +6,7 @@ import 'package:specsnparts/features/settings/settings_page.dart';
 import 'package:specsnparts/features/part_lookup/part_lookup_page.dart';
 import 'package:specsnparts/features/specs/spec_list_page.dart';
 import 'package:specsnparts/features/browse_ymm/ymm_flow_page.dart';
-import 'package:specsnparts/features/browse_engine/engine_flow_page.dart';
+import 'package:specsnparts/features/engines/all_engines_page.dart';
 import 'package:specsnparts/data/db/app_db.dart';
 import 'package:specsnparts/features/specs_by_category/specs_by_category_hub_page.dart';
 import 'package:specsnparts/features/specs_by_category/category_year_picker_page.dart';
@@ -16,6 +16,7 @@ import 'package:specsnparts/features/comparison/comparison_page.dart';
 import 'package:specsnparts/features/engines/engine_family_page.dart';
 import 'package:specsnparts/features/engines/engine_motor_page.dart';
 import 'package:specsnparts/features/engines/engine_vehicle_results_page.dart';
+import 'package:specsnparts/features/home/browse_hub_page.dart';
 
 final goRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -44,6 +45,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) {
               Vehicle? vehicle;
               List<String>? categories;
+              String? initialCategoryKey;
 
               if (state.extra is Vehicle) {
                 vehicle = state.extra as Vehicle;
@@ -52,9 +54,14 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 vehicle = map['vehicle'] as Vehicle?;
                 categories = (map['categories'] as List<dynamic>?)
                     ?.cast<String>();
+                initialCategoryKey = map['initialCategoryKey'] as String?;
               }
 
-              return SpecListPage(vehicle: vehicle, categories: categories);
+              return SpecListPage(
+                vehicle: vehicle,
+                categories: categories,
+                initialCategoryKey: initialCategoryKey,
+              );
             },
           ),
           GoRoute(
@@ -80,6 +87,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
           GoRoute(
+            path: 'browse',
+            builder: (context, state) => const BrowseHubPage(),
+          ),
+          GoRoute(
             path: 'browse/ymm',
             builder: (context, state) {
               final extra = state.extra as Map<String, dynamic>?;
@@ -94,7 +105,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: 'browse/engine/all',
-            builder: (context, state) => const EngineFlowPage(),
+            builder: (context, state) => const AllEnginesPage(),
           ),
           GoRoute(
             path: 'global-search',
