@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NeonIcon extends StatelessWidget {
   const NeonIcon(this.asset, {super.key, this.size = 40});
